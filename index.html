@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby AI</title>
+</head>
+<body>
+    <h1>Baby AI</h1>
+    <p>Welcome to Baby AI!</p>
+    <input type="text" id="messageInput" placeholder="Ask Baby AI...">
+    <button type="button" id="sendButton">Send</button>
+    <div id="chat"></div>
+    <script>
+        const messageInput = document.getElementById("messageInput");
+        const chat = document.getElementById("chat");
+
+        document.getElementById("sendButton").addEventListener("click", () => {
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            const normalizedMessage = message.toLowerCase();
+            let reply = "Sorry, I am still learning";
+
+            if (normalizedMessage === "hi" || normalizedMessage === "hello") {
+                reply = "Hello! I am Baby AI";
+            } else if (normalizedMessage.includes("your name")) {
+                reply = "My name is Baby AI";
+            }
+
+            const userMessage = document.createElement("p");
+            userMessage.textContent = message;
+            chat.appendChild(userMessage);
+
+            const aiReply = document.createElement("p");
+            aiReply.textContent = reply;
+            chat.appendChild(aiReply);
+
+            messageInput.value = "";
+        });
+    </script>
+</body>
+</html>
